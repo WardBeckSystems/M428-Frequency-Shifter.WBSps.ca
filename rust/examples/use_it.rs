@@ -4,13 +4,13 @@
 use serde_json::json;
 
 fn main() -> Result<(), String> {
-    let mut fx = wbs_frequency_shifter::M428::new();
-    // 5 Hz up, all wet: calms a ringing PA
-    fx.set(json!({"shift_hz": 5.0, "mix_pct": 100.0}).as_object().unwrap())?;
-    // one block of 256 samples at 48 kHz, stereo: one slice for each channel, changed in place
+    let mut shifter = wbs_frequency_shifter::M428::new();
+    // 5 hertz up, all wet: calms a ringing PA (Public Address) system
+    shifter.set(json!({"shift_hz": 5.0, "mix_pct": 100.0}).as_object().unwrap())?;
+    // one block of 256 samples at 48 kilohertz, stereo: one slice for each channel, changed in place
     let (mut left, mut right) = (vec![0.1f32; 256], vec![0.1f32; 256]);
-    fx.process(48_000, &mut [&mut left, &mut right]);
-    println!("settings: {}", fx.settings());
-    println!("meters: {}", fx.meters());
+    shifter.process(48_000, &mut [&mut left, &mut right]);
+    println!("settings: {}", shifter.settings());
+    println!("meters: {}", shifter.meters());
     Ok(())
 }
