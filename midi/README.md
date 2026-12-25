@@ -27,3 +27,5 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 | `racks/m428/pre_drive` | number |
 | `racks/m428/pre_gain_db` | number |
 | `racks/m428/shift_hz` | number |
+
+A further copy of a rack module is `racks/<module>-<number>/...`, with the same parameters.
