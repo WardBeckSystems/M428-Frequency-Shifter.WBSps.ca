@@ -6,7 +6,7 @@
 | **M428 Frequency Shifter** | MOVES ALL FREQUENCIES BY THE SAME HERTZ | [#reverb-3](https://xtm.wbsps.ca/#reverb-3) | new module | [wbs-frequency-shifter](https://github.com/WardBeckSystems/M428-Frequency-Shifter.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
-A frequency shifter for the Ward-Beck XTM and the Ward-Beck Audio Tap: every frequency of the input moved by the same number of hertz (one sideband; not a pitch shift). A few hertz up calms a ringing PA, a pass-by sounds like one, large shifts are an effect.
+A frequency shifter for the Ward-Beck XTM and the Ward-Beck Audio Tap: every frequency of the input moved by the same number of hertz (one sideband; not a pitch shift). A few hertz up calms a ringing PA (Public Address) system, a pass-by sounds like one, large shifts are an effect.
 
 A free number in the M42x range. From the DSP Modules Audit of 2026-12-13 (2026|59), item 3.4
 ([XTM.WBSps.ca#141](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/141)); it stands in the XTM's REVERB bucket 3 (EFFECTS ▸ REVERB).
@@ -146,13 +146,13 @@ Crate [`wbs-frequency-shifter`](https://github.com/WardBeckSystems/M428-Frequenc
 
 | Public item | What it does |
 |---|---|
-| `const SHIFT_HZ: (f32, f32) = (-2000.0, 2000.0)` | The range of SHIFT, Hz. |
-| `const MIX_PCT: (f32, f32) = (0.0, 100.0)` | The range of MIX, %: 0 dry, 100 wet. |
+| `const SHIFT_HERTZ: (f32, f32) = (-2000.0, 2000.0)` | The range of SHIFT, hertz. |
+| `const MIX_PERCENT: (f32, f32) = (0.0, 100.0)` | The range of MIX, percent: 0 dry, 100 wet. |
 | `struct M428` | The M428: its controls, the networks, the oscillator. |
-| `fn new() -> M428` (`M428`) | In, SHIFT +5 Hz, MIX 100 %. |
-| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`M428`) | Shifts `chans` (planar, in place). |
+| `fn new() -> M428` (`M428`) | In, SHIFT +5 hertz, MIX 100 percent. |
+| `fn process(&mut self, sample_rate: u32, channels: &mut [&mut [f32]])` (`M428`) | Shifts `channels` (planar, in place). |
 | `fn settings(&self) -> Value` (`M428`) | The settings, as the insert grammar has them. |
-| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`M428`) | Changes any of the settings, each checked; nothing changes if one is wrong. |
+| `fn set(&mut self, changes: &Map<String, Value>) -> Result<(), String>` (`M428`) | Changes any of the settings, each checked; nothing changes if one is wrong. |
 | `fn meters(&self) -> Value` (`M428`) | The meters: `shift_hz`, `lamp` (IN). |
 
 Insert id: `M428`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `shift_hz`, `lamp`.
@@ -186,14 +186,14 @@ The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
 use serde_json::json;
 
 fn main() -> Result<(), String> {
-    let mut fx = wbs_frequency_shifter::M428::new();
-    // 5 Hz up, all wet: calms a ringing PA
-    fx.set(json!({"shift_hz": 5.0, "mix_pct": 100.0}).as_object().unwrap())?;
-    // one block of 256 samples at 48 kHz, stereo: one slice for each channel, changed in place
+    let mut shifter = wbs_frequency_shifter::M428::new();
+    // 5 hertz up, all wet: calms a ringing PA (Public Address) system
+    shifter.set(json!({"shift_hz": 5.0, "mix_pct": 100.0}).as_object().unwrap())?;
+    // one block of 256 samples at 48 kilohertz, stereo: one slice for each channel, changed in place
     let (mut left, mut right) = (vec![0.1f32; 256], vec![0.1f32; 256]);
-    fx.process(48_000, &mut [&mut left, &mut right]);
-    println!("settings: {}", fx.settings());
-    println!("meters: {}", fx.meters());
+    shifter.process(48_000, &mut [&mut left, &mut right]);
+    println!("settings: {}", shifter.settings());
+    println!("meters: {}", shifter.meters());
     Ok(())
 }
 ```
@@ -253,6 +253,24 @@ node tools/module-test.mjs Frequency-Shifter.WBSps.ca
 - `web/M428.ts`: the face, for the XTM.
 - [module.json](module.json): the card of the module: its number, its engine and its guide.
 - [TEST.md](TEST.md), [test/module-test.json](test/module-test.json): the tests.
+
+## MIDI 2.0
+
+The MIDI (Musical Instrument Digital Interface) 2.0 profile is a draft: [midi/README.md](midi/README.md) and
+[midi/profile.json](midi/profile.json). `tools/midi2_profiles.py` writes these files. Do not edit them by hand.
+The profile is for the Tap plugin `racks`. It lists the parameters of all inserts. For this module, use the
+`racks/m428/…` paths.
+
+## Install and deploy
+
+- **Audio Tap:** the Tap does not build this folder directly. Ward-Beck-Plugin-Core (`wbs-inserts`) takes the crate
+  by its git URL, and the Tap builds `wbs-inserts`. A change here gets to the Tap only after these steps:
+  1. Push this repository.
+  2. Update the lock file in Ward-Beck-Plugin-Core and in the Tap (`cargo update -p wbs-frequency-shifter`).
+  3. Run `cargo build --release` in the Tap.
+- **Install the Tap:** obey the "Quick Start" steps in the Tap's README.
+- **XTM (Ward-Beck XTM console):** this repository is the submodule `Frequency-Shifter.WBSps.ca`. Run `npm run build`
+  in the XTM. The XTM maintainer publishes the site with `./deploy.sh`.
 
 ## Licence
 

@@ -5,7 +5,7 @@
 DSP (`rust/`, its own workspace; in the Audio Tap it is `modules/Frequency-Shifter.WBSps.ca`): `cargo test` in `rust/`, or
 `cargo test -p wbs-frequency-shifter` from a workspace that patches it in. Known answers:
 
-- **one_khz_shifted_up_5_hz_reads_1005_with_the_image_40_db_down**: the done-when of XTM.WBSps.ca#141: 1 kHz shifted +5 Hz: the strongest line of 990 … 1010 Hz (0.25 Hz steps) is 1005 Hz at −6.02 ± 0.1 dB, the image at 995 Hz and the carrier under −40 dB.
+- **one_kilohertz_shifted_up_5_hertz_reads_1005_with_the_image_40_decibels_down**: the done-when of XTM.WBSps.ca#141: 1 kHz shifted +5 Hz: the strongest line of 990 … 1010 Hz (0.25 Hz steps) is 1005 Hz at −6.02 ± 0.1 dB, the image at 995 Hz and the carrier under −40 dB.
 - **image_stays_down_across_the_band_and_shifts_down**: 100 Hz … 10 kHz shifted −50 Hz, the image under −40 dB.
 - **network_is_90_degrees_and_settings**: I and Q equal and a quarter turn apart; ranges; IN out.
 
