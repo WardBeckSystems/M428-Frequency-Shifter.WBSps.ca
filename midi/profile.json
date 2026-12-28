@@ -30,7 +30,8 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State"
+        "State",
+        "X-Blocks"
       ],
       "parameters": [
         {
@@ -88,6 +89,171 @@
           "max": 2000.0,
           "step": 0.01,
           "unit": "Hz"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "M428/input",
+          "label": "RECEIVER",
+          "role": "input",
+          "parameters": []
+        },
+        {
+          "name": "M428/rack",
+          "label": "RACK ON",
+          "role": "switch",
+          "parameters": [
+            "racks/m428/on"
+          ]
+        },
+        {
+          "name": "M428/pre",
+          "label": "PRE GAIN AND DRIVE",
+          "role": "gain",
+          "parameters": [
+            "racks/m428/pre_gain_db",
+            "racks/m428/pre_drive"
+          ]
+        },
+        {
+          "name": "M428/in",
+          "label": "IN",
+          "role": "switch",
+          "parameters": [
+            "racks/m428/insert"
+          ]
+        },
+        {
+          "name": "M428/in_phase",
+          "label": "IN PHASE ALL PASS",
+          "role": "filter",
+          "parameters": []
+        },
+        {
+          "name": "M428/align",
+          "label": "ONE SAMPLE DELAY",
+          "role": "delay",
+          "parameters": []
+        },
+        {
+          "name": "M428/quadrature",
+          "label": "QUADRATURE ALL PASS",
+          "role": "filter",
+          "parameters": []
+        },
+        {
+          "name": "M428/oscillator",
+          "label": "QUADRATURE OSCILLATOR",
+          "role": "generator",
+          "parameters": [
+            "racks/m428/shift_hz"
+          ]
+        },
+        {
+          "name": "M428/sideband",
+          "label": "SINGLE SIDEBAND",
+          "role": "mixer",
+          "parameters": []
+        },
+        {
+          "name": "M428/mix",
+          "label": "MIX",
+          "role": "mixer",
+          "parameters": [
+            "racks/m428/mix_pct"
+          ]
+        },
+        {
+          "name": "M428/post",
+          "label": "DRIVE OUT AND TRIM",
+          "role": "gain",
+          "parameters": [
+            "racks/m428/out_drive",
+            "racks/m428/out_db"
+          ]
+        },
+        {
+          "name": "M428/output",
+          "label": "SHIFTED FLOW",
+          "role": "output",
+          "parameters": []
+        }
+      ],
+      "connections": [
+        {
+          "source": "M428/input",
+          "destination": "M428/rack",
+          "control": false
+        },
+        {
+          "source": "M428/rack",
+          "destination": "M428/pre",
+          "control": false
+        },
+        {
+          "source": "M428/pre",
+          "destination": "M428/in",
+          "control": false
+        },
+        {
+          "source": "M428/in",
+          "destination": "M428/in_phase",
+          "control": false
+        },
+        {
+          "source": "M428/in_phase",
+          "destination": "M428/align",
+          "control": false
+        },
+        {
+          "source": "M428/align",
+          "destination": "M428/sideband",
+          "control": false
+        },
+        {
+          "source": "M428/sideband",
+          "destination": "M428/mix",
+          "control": false
+        },
+        {
+          "source": "M428/mix",
+          "destination": "M428/post",
+          "control": false
+        },
+        {
+          "source": "M428/post",
+          "destination": "M428/output",
+          "control": false
+        },
+        {
+          "source": "M428/in",
+          "destination": "M428/quadrature",
+          "control": false
+        },
+        {
+          "source": "M428/quadrature",
+          "destination": "M428/sideband",
+          "control": false
+        },
+        {
+          "source": "M428/rack",
+          "destination": "M428/output",
+          "control": false
+        },
+        {
+          "source": "M428/in",
+          "destination": "M428/post",
+          "control": false
+        },
+        {
+          "source": "M428/align",
+          "destination": "M428/mix",
+          "control": false
+        },
+        {
+          "source": "M428/oscillator",
+          "destination": "M428/sideband",
+          "control": true
         }
       ]
     }

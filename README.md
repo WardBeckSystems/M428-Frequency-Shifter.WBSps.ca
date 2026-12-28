@@ -1,5 +1,45 @@
 # M428 Frequency Shifter
 
+<!-- made:blocks -->
+## Block diagrams
+
+Solid lines: audio or data. Dotted lines: side chain or control. What each block does: [BLOCKS.md](BLOCKS.md).
+
+### M428 Frequency Shifter
+
+```mermaid
+flowchart LR
+    M428__input(["RECEIVER"])
+    M428__rack{{"RACK ON"}}
+    M428__pre[/"PRE GAIN AND DRIVE"\]
+    M428__in{{"IN"}}
+    M428__in_phase["IN PHASE ALL PASS"]
+    M428__align["ONE SAMPLE DELAY"]
+    M428__quadrature["QUADRATURE ALL PASS"]
+    M428__oscillator(["QUADRATURE OSCILLATOR"])
+    M428__sideband(("SINGLE SIDEBAND"))
+    M428__mix(("MIX"))
+    M428__post[/"DRIVE OUT AND TRIM"\]
+    M428__output(["SHIFTED FLOW"])
+    M428__input --> M428__rack
+    M428__rack --> M428__pre
+    M428__pre --> M428__in
+    M428__in --> M428__in_phase
+    M428__in_phase --> M428__align
+    M428__align --> M428__sideband
+    M428__sideband --> M428__mix
+    M428__mix --> M428__post
+    M428__post --> M428__output
+    M428__in --> M428__quadrature
+    M428__quadrature --> M428__sideband
+    M428__rack --> M428__output
+    M428__in --> M428__post
+    M428__align --> M428__mix
+    M428__oscillator -.-> M428__sideband
+```
+
+<!-- /made:blocks -->
+
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
