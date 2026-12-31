@@ -51,6 +51,62 @@ A frequency shifter for the Ward-Beck XTM and the Ward-Beck Audio Tap: every fre
 A free number in the M42x range. From the DSP Modules Audit of 2026-12-13 (2026|59), item 3.4
 ([XTM.WBSps.ca#141](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/141)); it stands in the XTM's REVERB bucket 3 (EFFECTS ▸ REVERB).
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### M428 Frequency Shifter
+
+#### What it is for
+
+The M428 moves all tones up or down by the same number of Hz. A few Hz help against feedback in a hall, and many Hz give a metal effect. It is not a pitch shifter: a big shift puts a melody out of tune.
+
+#### How it works
+
+The Audio Tap runs the M428 as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .FreqShifted at the end; the source flow does not change. A tone of 1000 Hz with a shift of +5 Hz becomes 1005 Hz, and a tone of 100 Hz becomes 105 Hz.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .FreqShifted, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **Shift screen** | Shows the shift in Hz. |
+| 3 | **SHIFT Hz** | Sets the shift, from −2000 to +2000 Hz in steps of 10 Hz. It starts at +5 Hz. |
+| 4 | **FINE Hz** | The keys ▲ and ▼ change the shift by 1, 0.1 or 0.01 Hz. |
+| 5 | **MIX %** | Sets the balance between the source and the shifted sound, from DRY to WET. It starts at WET. |
+| 6 | **Masking tape** | A strip to write on. Click it to write, to colour it or to draw on it. |
+| 7 | **IN lamp** | The red lamp lights while the module is in. |
+| 8 | **FREQ** | The red key puts the module in or out. It starts in. When it is out, the sound goes straight through. |
+
+#### How to get more level before feedback in a hall
+
+1. Push the bottom screw, pick the microphone at RECEIVER, then push the screw again.
+2. Push FREQ until the IN lamp lights.
+3. Set MIX % to WET.
+4. Double-click SHIFT Hz, or push the FINE Hz keys, until the screen shows +5.00 HZ.
+5. Send the .FreqShifted flow to the loudspeakers.
+
+**Result:** The ringing starts at a higher level than before.
+
+#### How to make a metal voice
+
+1. Turn SHIFT Hz to +200 or more.
+2. Turn MIX % to 50.
+3. At an M470W, pick the .FreqShifted flow at HEADPHONE and push LISTEN.
+
+**Result:** The voice sounds like a machine.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| Music sounds out of tune. | All tones move by the same number of Hz. | Push the FINE Hz keys for a smaller shift, or push FREQ out. |
+| The sound pulses slowly. | MIX % mixes the source with a shift of a few Hz. | Turn MIX % to WET. |
+| The controls move, but the sound does not change. | You listen to the source flow, or FREQ is out. | Pick the .FreqShifted flow at the listener, and push FREQ until its lamp lights. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->
