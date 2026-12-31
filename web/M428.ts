@@ -29,21 +29,21 @@ const PANEL_WIDTH = 55.49, CENTRE = PANEL_WIDTH / 2;
  */
 /** The M428 panel. Why: the faces are data (src/modules/insert-face.ts). */
 const PANEL: Panel = {
-  w: PANEL_WIDTH, top: 196, bottom: 20,
+  width: PANEL_WIDTH, top: 196, bottom: 20,
   items: [
-    { kind: 'html', key: 'shift', at: [CENTRE, 182], w: 52 },
-    { kind: 'knob', key: 'shift_hz', cap: 'amber', label: 'SHIFT', at: [CENTRE, 152], d: 18, barrel: true, min: -2000, max: 2000, step: 10, unit: 'Hz', ticks: 9, scale: [[-2000, '-2k'], [-1000, '-1k'], [0, '0'], [1000, '+1k'], [2000, '+2k']] },
-    { kind: 'text', at: [CENTRE, 131], s: 'SHIFT Hz', size: 2.4 },
-    { kind: 'html', key: 'fine', at: [CENTRE, 114], w: 50 },
-    { kind: 'text', at: [CENTRE, 103], s: 'FINE Hz', size: 2 },
-    { kind: 'knob', key: 'mix_pct', cap: 'white', label: 'MIX', at: [CENTRE, 84], d: 12, min: 0, max: 100, step: 1, unit: '%', ticks: 5, scale: [[0, 'DRY'], [50, '50'], [100, 'WET']] },
-    { kind: 'text', at: [CENTRE, 70], s: 'MIX %', size: 2 },
+    { kind: 'html', key: 'shift', at: [CENTRE, 182], width: 52 },
+    { kind: 'knob', key: 'shift_hz', cap: 'amber', label: 'SHIFT', at: [CENTRE, 152], diameter: 18, barrel: true, minimum: -2000, maximum: 2000, step: 10, unit: 'Hz', ticks: 9, scale: [[-2000, '-2k'], [-1000, '-1k'], [0, '0'], [1000, '+1k'], [2000, '+2k']] },
+    { kind: 'text', at: [CENTRE, 131], text: 'SHIFT Hz', size: 2.4 },
+    { kind: 'html', key: 'fine', at: [CENTRE, 114], width: 50 },
+    { kind: 'text', at: [CENTRE, 103], text: 'FINE Hz', size: 2 },
+    { kind: 'knob', key: 'mix_pct', cap: 'white', label: 'MIX', at: [CENTRE, 84], diameter: 12, minimum: 0, maximum: 100, step: 1, unit: '%', ticks: 5, scale: [[0, 'DRY'], [50, '50'], [100, 'WET']] },
+    { kind: 'text', at: [CENTRE, 70], text: 'MIX %', size: 2 },
     // A piece of masking tape, as every module of the REVERB rack (user, 2026-12-10: "masking tape on each of these").
-    { kind: 'html', key: 'tape', at: [CENTRE, 56], w: 44 },
+    { kind: 'html', key: 'tape', at: [CENTRE, 56], width: 44 },
     // key, a line, the lamp in a row as on the equaliser (user, 2026-12-14: `button line.... light line the eq`)
     { kind: 'led', label: 'IN', at: [+(CENTRE + 11).toFixed(2), 33], colour: 'red', meter: 'lamp' },
     { kind: 'wire', from: [+(CENTRE - 6).toFixed(2), 33], to: [+(CENTRE + 11).toFixed(2), 33] },
-    { kind: 'push', key: 'insert', label: 'IN (lit: shifting)', at: [+(CENTRE - 6).toFixed(2), 33], d: 9, colour: 'red' },
+    { kind: 'push', key: 'insert', label: 'IN (lit: shifting)', at: [+(CENTRE - 6).toFixed(2), 33], diameter: 9, colour: 'red' },
     // its short name letter over letter beside the key (user, 2026-12-13: every on key named as the M466's `EQ` / `INS`)
     keyName('FREQ', [+(CENTRE - 6).toFixed(2), 33]),
   ],
